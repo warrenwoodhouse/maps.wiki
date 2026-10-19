@@ -1,1 +1,1 @@
-[blog](https://warrenwoodhouse.blogspot.com/) | [YouTube](https://youtube.com/user/warrenwoodhouse) | This wiki is part of [Warren Woodhouse Wiki](https://warrenwoodhouse.blogspot.com/wiki/Warren_Woodhouse_Wiki)
+[Blog](https://warrenwoodhouse.blogspot.com/) | [YouTube](https://youtube.com/user/warrenwoodhouse) | This wiki is part of [Warren Woodhouse Wiki](https://warrenwoodhouse.blogspot.com/wiki/Warren_Woodhouse_Wiki)
