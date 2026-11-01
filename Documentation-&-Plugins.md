@@ -1,5 +1,40 @@
 # Head
+Data found here goes in the `<head>` section of your map file
+
 ## Meta Data
+### Mobile Data
+This goes in the `<head>` section
+```
+<!-- MOBILE META DATA -->
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+```
+
+### Purl Terms Issued Data
+This goes in the `<head>` section
+```
+<!-- PURL TERMS ISSUED DATA -->
+<!-- PurlTermsIssued.js - https://purl.org/dc/terms/issued -->
+<meta name="issued" content="num">
+```
+
+### ClearType Data
+This goes in the `<head>` section
+```
+<!-- CLEARTYPE DATA -->
+<!-- ClearType.js -->
+<meta http-equiv="cleartype" content="on">
+```
+
+### Discord Data
+This goes in the `<head>` section
+```
+<!-- DISCORD DATA -->
+<!-- Custom-DiscordIntegrator-config-id -->
+<meta name="discord" content="add discord username here">
+```
+
 ### Website Icons Data
 This goes in the `<head>` section
 ```
@@ -67,6 +102,8 @@ This goes in the `<head>` section
 
 ## CSS
 ### Amazon Silk CSS
+CSS Data from Amazon Silk Developers Page via Amazon Developers
+
 This goes in the `<head>` section
 ```
 <!-- Amazon Silk CSS -->
