@@ -1,5 +1,6 @@
-# META Data
-## Website Icons Data
+# Head
+## Meta Data
+### Website Icons Data
 This goes in the `<head>` section
 ```
 <!-- ICONS META DATA -->
@@ -7,7 +8,7 @@ This goes in the `<head>` section
 <link rel="shortcut icon" href="https://warrenwoodhouse.github.io/maps/gta/iv/favicon.ico" type="image/ico"/>
 ```
 
-## OpenGraph Data
+### OpenGraph Data
 This goes in the `<head>` section
 ```
 <!-- OPENGRAPH META DATA -->
@@ -20,7 +21,7 @@ This goes in the `<head>` section
 <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Application","name":"Map Name","url":"url goes here"}</script>
 ```
 
-## Apple Data
+### Apple Data
 This goes in the `<head>` section
 ```
 <!-- APPLE META DATA -->
@@ -41,7 +42,7 @@ This goes in the `<head>` section
 <link rel="mask-icon" href="favicon.ico" type="image/ico"/>
 ```
 
-## Microsoft Data
+### Microsoft Data
 This goes in the `<head>` section
 ```
 <!-- MICROSOFT META DATA -->
@@ -56,10 +57,83 @@ This goes in the `<head>` section
 <meta name="news_keywords" content="add, keywords, here">
 ```
 
-## Other Meta Data
+### Other Head Data
 This goes in the `<head>` section
 ```
 <title>Map Name</title>
 <meta name="description" content="Description goes here.">
   <meta name="keywords" content="add, keywords, here">
+```
+
+## CSS
+### Amazon Silk CSS
+This goes in the `<head>` section
+```
+<!-- Amazon Silk CSS -->
+html, body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+```
+
+# Body
+## Amazon Silk Scripts
+Scripts are from GIS Stack Exchange and Amazon Silk Developers Page via Amazon Developers
+
+This goes in the `<body>` section
+```
+// Amazon Silk - Listen for DOM Event
+L.DomEvent.disableClickPropagation(mapContainer);
+
+// Amazon Silk - Data to be added to Initalize Map - Dragging Essential and Wheel Scroll Essential
+var map = L.map('map', {
+       center: [00.000, -0.00],
+       zoom: 13,
+       dragging: true, // Essential: keep standard dragging active
+       scrollWheelZoom: true,
+       tap: false // Disabling native tap helper prevents ghost click delays
+});
+
+// Amazon Silk - Fire TV D-Pad Panning
+let isDragging = false;
+let previousPointerPos = { y: 0, x: 0 };
+
+const mapContainer = document.getElementById('map');
+
+// Amazon Silk - Capture the Center Button Hold (Mousedown Emulation)
+mapContainer.addEventListener('mousedown', function(e) {
+       isDragging = true;
+       previousPointerPos = { y: e.clientY, x: e.clientX };
+
+// Amazon Silk - Safely disable Leaflet’s default auto-inertial transitions during remote interaction
+          map.dragging.disable();
+});
+
+// Amazon Silk - Compute the Drag Delta during D-Pad Directional movement
+window.addEventListener('mousemove', function(e) {
+   if  (!isDragging) return;
+
+// Amazon Silk - Calculate the difference between pointer states
+          const deltaX =
+previousPointerPos.y - e.clientY; const deltaY = previousPointerPos.x - e.clientX;
+
+// Amazon Silk - Command Leaflet to pan by pixel differences instantly
+          map.panBy({deltaY, deltaY, deltaX]
+{ animated: false });
+
+// Amazon Silk - Update Coordinates for the next Incremental Movement
+previousPointerPos = { y: e.clientY, x: e.clientX };
+});
+
+// Amazon Silk - Release the Drag State (Mouseup Emulation)
+window.addEventListener('mouseup', function() {
+       if (isDragging) {
+            isDragging = false;
+            map.dragging.enable(); // Re-enable default handling safely
+        }
+});
 ```
