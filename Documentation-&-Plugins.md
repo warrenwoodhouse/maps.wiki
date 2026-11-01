@@ -174,3 +174,51 @@ window.addEventListener('mouseup', function() {
         }
 });
 ```
+
+## Tracking Progress
+### Tracking Progress for Markers
+This goes in the `<body>` section
+```
+// Tracking Progress for Markers
+<input type="checkbox" id="1" onchange="processCheck(this)"> Layer 1<br>
+<input type="checkbox" id="2" onchange="processCheck(this)"> Layer 2<br>
+<input type="checkbox" id="3" onchange="processCheck(this)"> Layer 3<br>
+<input type="checkbox" id="4" onchange="processCheck(this)"> Layer 4
+.
+.
+.
+var layerArray = [layers.glucocerebrosidaseLayer, layers.gbaLayer, layers.gl1Layer, layers.SphingomyelinaseacideLayer];
+
+selId = null;
+
+function processCheck(checkbox) {
+  var checkId = checkbox.id;
+
+  if (checkbox.checked) {
+    if (selId != null) {
+      map.removeLayer(layerArray[selId - 1]);
+      document.getElementById(selId).checked = false;
+    }
+    layerArray[checkId - 1].addTo(map);
+    selId = checkId;
+    }
+  else {
+    map.removeLayer(layerArray[checkId - 1]);
+    selId = null;
+  }
+}
+```
+
+## Search Box
+This goes in the `<body>` section
+```
+// Add the Search Control to the map
+        var searchControl = new L.Control.Search({
+            layer: filterGroups,
+            title: 'title',
+            initial: false,
+            zoom: 16,
+            marker: false
+        });
+        map.addControl(searchControl);
+```
