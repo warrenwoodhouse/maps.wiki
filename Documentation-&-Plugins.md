@@ -91,7 +91,7 @@ L.DomEvent.disableClickPropagation(mapContainer);
 
 // Amazon Silk - Data to be added to Initalize Map - Dragging Essential and Wheel Scroll Essential
 var map = L.map('map', {
-       center: [00.000, -0.00],
+       center: y: 0, x: 0,
        zoom: 13,
        dragging: true, // Essential: keep standard dragging active
        scrollWheelZoom: true,
@@ -118,11 +118,11 @@ window.addEventListener('mousemove', function(e) {
    if  (!isDragging) return;
 
 // Amazon Silk - Calculate the difference between pointer states
-          const deltaX =
-previousPointerPos.y - e.clientY; const deltaY = previousPointerPos.x - e.clientX;
+          const deltaY =
+previousPointerPos.y - e.clientY; const deltaX = previousPointerPos.x - e.clientX;
 
 // Amazon Silk - Command Leaflet to pan by pixel differences instantly
-          map.panBy({deltaY, deltaY, deltaX]
+          map.panBy({deltaY, deltaX]
 { animated: false });
 
 // Amazon Silk - Update Coordinates for the next Incremental Movement
