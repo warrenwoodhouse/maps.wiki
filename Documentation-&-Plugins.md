@@ -39,8 +39,8 @@ This goes in the `<head>` section
 This goes in the `<head>` section
 ```
 <!-- ICONS META DATA -->
-<link rel="icon" href="https://warrenwoodhouse.github.io/maps/gta/iv/favicon.ico" type="image/ico"/>
-<link rel="shortcut icon" href="https://warrenwoodhouse.github.io/maps/gta/iv/favicon.ico" type="image/ico"/>
+<link rel="icon" href="favicon.ico" type="image/ico"/>
+<link rel="shortcut icon" href="favicon.ico" type="image/ico"/>
 ```
 
 ### OpenGraph Data
